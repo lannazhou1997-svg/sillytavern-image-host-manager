@@ -1,0 +1,35 @@
+name: Publish approved media repair
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish:
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SIHM Repair]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and update registry
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python scripts/publish_repair.py
+      - name: Commit registry
+        run: |
+          git config user.name "sihm-repair-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -- repairs.json
+          git diff --cached --quiet || git commit -m "Publish media repair from issue #${{ github.event.issue.number }}"
+          git push origin HEAD:main
+      - name: Confirm and close request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" --body "修复方案已发布到公共同步库。"
+          gh issue close "${{ github.event.issue.number }}"
