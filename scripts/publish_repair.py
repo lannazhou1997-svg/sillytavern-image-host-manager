@@ -48,7 +48,7 @@ entry = {
     "id": repair_id,
     "creator": creator,
     "card": card,
-    "message": f"{creator}已经帮你修正了{creator}卡的所有图床，是否需要一键同步？",
+    "message": "喵呜已经帮你修正了喵呜卡的所有图床，是否需要一键同步？",
     "updated_at": datetime.now(timezone.utc).isoformat(),
     "mappings": mappings,
 }
