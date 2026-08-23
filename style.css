@@ -11,3 +11,13 @@
 .sihm-owner span{font-size:.9em;opacity:.75;white-space:nowrap}
 #sihm-owner-back{margin:0 0 12px}
 @media(max-width:600px){.sihm-owner{align-items:flex-start;flex-direction:column}.sihm-owner span{white-space:normal}}
+
+/* Keep primary actions readable on narrow themed layouts. */
+.sihm-tabs{display:flex!important;align-items:center;flex-wrap:wrap}
+.sihm-tabs .menu_button,.sihm-controls .menu_button{writing-mode:horizontal-tb!important;white-space:nowrap!important;min-width:max-content}
+.sihm-controls{display:grid!important;grid-template-columns:minmax(110px,1fr) auto minmax(110px,1fr) max-content!important;align-items:center;overflow-x:auto}
+@media(max-width:720px){
+  .sihm-tabs{display:flex!important}
+  .sihm-tabs select{min-width:120px;flex:1 1 120px}
+  .sihm-controls{grid-template-columns:minmax(100px,1fr) auto minmax(100px,1fr) max-content!important;font-size:.9em}
+}
